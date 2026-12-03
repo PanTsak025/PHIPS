@@ -8,11 +8,14 @@ graph neural network learns normal behaviour, in the spirit of Orthrus (USENIX S
 | Part | Files | State |
 |---|---|---|
 | Collector (kernel + user space) | `probe.bpf.c`, `loader.c`, `event.h` | schema v3, see [docs/COLLECTOR.md](docs/COLLECTOR.md) |
+| Graph rules (shared) | `provenance.py` | one definition of nodes/edges for every tool |
 | Provenance graph | `graph_builder.py` | done |
 | Edge features | `feature_encoder.py` | token hashing + rarity |
 | Self-test | `tests/selftest.sh` | 9 end-to-end checks |
 | Service | `deploy/phips-collector.service` | `sudo make install` |
-| PIDSMaker/Orthrus adapter, GNN | | next |
+| Attack emulation + ground truth | `attack/` | see [docs/EVALUATION.md](docs/EVALUATION.md) |
+| PIDSMaker/Orthrus adapter | `adapters/to_pidsmaker.py` | see [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Own GNN | | next |
 
 ```bash
 make && sudo tests/selftest.sh

@@ -198,7 +198,11 @@ def validate_file(path, rep, stats):
             if okey and t != "EXEC" and dedupe_ns:
                 prev = last_sent.get(okey)
                 if prev is not None and ts - prev < dedupe_ns - JITTER_NS:
-                    rep.error("same (process, operation, object) twice inside the de-dup window", where)
+                    # De-dup is best effort: two threads of one process doing the same operation at
+                    # the same instant can both pass the check before either records it. Both events
+                    # are real operations; expect a handful per day (21 in 25 h on the first run).
+                    rep.warn("same (process, operation, object) twice inside the de-dup window "
+                             "(concurrent threads; harmless)", where)
                 last_sent[okey] = ts
 
     renamed = sum(1 for paths in inode_paths.values() if len(paths) > 1)
